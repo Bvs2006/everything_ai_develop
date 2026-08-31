@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   },
   description:
     "Discover AI frameworks, SDKs, tools, project templates, and a developer community — all in one registry.",
+  icons: {
+    icon: "/logo.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -139,10 +139,10 @@ function FilterPill({
   return (
     <Link
       href={href}
-      className={`rounded-sm border px-2 py-1 font-mono text-xs transition-colors ${
+      className={`rounded-md border px-2.5 py-1 font-mono text-xs transition-all ${
         active
-          ? "border-cyan/50 bg-cyan-soft text-cyan"
-          : "border-base-border bg-base-panel2 text-ink-muted hover:text-ink"
+          ? "border-white bg-white text-black font-semibold shadow-sm"
+          : "border-zinc-800 bg-zinc-900/70 text-zinc-400 hover:border-zinc-600 hover:text-white hover:bg-zinc-800"
       }`}
     >
       {label}

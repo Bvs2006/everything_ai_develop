@@ -58,7 +58,11 @@ export default async function ToolsPage({
           <Link
             key={p}
             href={`?${category ? `category=${category}&` : ""}pricing=${p}`}
-            className={`pill ${pricing === p ? "border-cyan/50 text-cyan" : ""}`}
+            className={`pill transition-all ${
+              pricing === p
+                ? "border-white bg-white text-black font-semibold shadow-sm"
+                : "border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:border-zinc-600 hover:text-white"
+            }`}
           >
             {p}
           </Link>
@@ -67,35 +71,37 @@ export default async function ToolsPage({
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {tools.length === 0 && (
-          <div className="panel col-span-full py-12 text-center font-mono text-sm text-ink-faint">
-            No tools match — run <span className="text-cyan">npm run db:seed</span>.
+          <div className="panel col-span-full py-12 text-center font-mono text-sm text-zinc-400">
+            No tools match — run <span className="text-white font-semibold">npm run db:seed</span>.
           </div>
         )}
         {tools.map((tool) => (
-          <Card key={tool.id} className="flex h-full flex-col">
-            <div className="flex items-start justify-between">
-              <p className="font-display text-lg font-medium">{tool.name}</p>
-              <Badge tone={tool.pricing === "FREE" ? "good" : tool.pricing === "PAID" ? "bad" : "amber"}>
-                {tool.pricing}
-              </Badge>
-            </div>
-            <p className="mt-1 font-mono text-xs text-ink-faint">
-              {tool.category.replaceAll("_", " ")}
-            </p>
-            <p className="mt-2 line-clamp-2 text-sm text-ink-muted">{tool.description}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {tool.tags.slice(0, 3).map((t) => (
-                <Badge key={t.id}>{t.name}</Badge>
-              ))}
+          <Card key={tool.id} className="flex h-full flex-col justify-between">
+            <div>
+              <div className="flex items-start justify-between">
+                <p className="font-display text-lg font-medium text-white">{tool.name}</p>
+                <Badge tone={tool.pricing === "FREE" ? "good" : tool.pricing === "PAID" ? "bad" : "white"}>
+                  {tool.pricing}
+                </Badge>
+              </div>
+              <p className="mt-1 font-mono text-xs text-zinc-400">
+                {tool.category.replaceAll("_", " ")}
+              </p>
+              <p className="mt-2 line-clamp-2 text-sm text-zinc-400">{tool.description}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {tool.tags.slice(0, 3).map((t) => (
+                  <Badge key={t.id}>{t.name}</Badge>
+                ))}
+              </div>
             </div>
             {tool.website && (
               <a
                 href={tool.website}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-4 text-sm text-cyan hover:underline"
+                className="mt-5 font-mono text-xs text-zinc-300 hover:text-white hover:underline transition-colors flex items-center gap-1"
               >
-                Visit website →
+                <span>Visit website</span> →
               </a>
             )}
           </Card>
@@ -118,8 +124,10 @@ function CatLink({
   return (
     <Link
       href={category ? `?category=${category}` : "?"}
-      className={`rounded-sm border px-2 py-1 font-mono text-xs ${
-        active ? "border-cyan/50 bg-cyan-soft text-cyan" : "border-base-border text-ink-muted hover:text-ink"
+      className={`rounded-md border px-2.5 py-1 font-mono text-xs transition-all ${
+        active
+          ? "border-white bg-white text-black font-semibold shadow-sm"
+          : "border-zinc-800 bg-zinc-900/60 text-zinc-400 hover:border-zinc-600 hover:text-white hover:bg-zinc-800"
       }`}
     >
       {label}

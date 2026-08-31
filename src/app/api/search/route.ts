@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
 // MVP implementation uses Postgres ILIKE for portability across any Postgres
-// instance (Neon included) without requiring a tsvector migration first.
+// instance (Supabase included) without requiring a tsvector migration first.
 // To upgrade to true full-text search/ranking later:
 //   1. Add a `searchVector Unsupported("tsvector")?` column + GIN index via a
 //      raw SQL migration (`prisma/migrations/.../migration.sql`).

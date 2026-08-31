@@ -42,8 +42,8 @@ export default async function SearchPage({
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <p className="eyebrow mb-2">Search</p>
-      <h1 className="font-display text-2xl font-semibold">
-        Results for <span className="text-cyan">&ldquo;{query}&rdquo;</span>
+      <h1 className="font-display text-2xl font-semibold text-white">
+        Results for <span className="text-zinc-300 font-bold">&ldquo;{query}&rdquo;</span>
       </h1>
 
       {total === 0 ? (

@@ -3,20 +3,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-colors disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-all duration-150 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
   {
     variants: {
       variant: {
-        primary: "bg-amber text-base-950 text-black hover:brightness-110",
+        primary: "bg-white text-black font-semibold hover:bg-zinc-200 shadow-sm",
         secondary:
-          "border border-base-border bg-base-panel2 text-ink hover:border-cyan/50",
-        ghost: "text-ink-muted hover:text-ink hover:bg-base-panel2",
-        link: "text-cyan underline-offset-4 hover:underline",
+          "border border-zinc-700 bg-zinc-900/90 text-zinc-100 hover:bg-zinc-800 hover:border-zinc-500",
+        ghost: "text-zinc-400 hover:text-white hover:bg-zinc-800/80",
+        link: "text-zinc-200 underline-offset-4 hover:text-white hover:underline",
+        outline: "border border-zinc-700 text-zinc-200 hover:bg-zinc-800 hover:text-white",
       },
       size: {
-        sm: "h-8 px-3 text-sm",
-        md: "h-10 px-4 text-sm",
-        lg: "h-12 px-6 text-base",
+        sm: "h-8 px-3 text-xs",
+        md: "h-9 px-4 text-sm",
+        lg: "h-11 px-6 text-base",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },

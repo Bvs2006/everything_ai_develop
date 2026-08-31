@@ -68,8 +68,8 @@ Generate `AUTH_SECRET` with `openssl rand -base64 32`.
 
 ### Deployment
 
-- **Database**: create a Neon Postgres project, copy its connection string
-  into `DATABASE_URL` (keep `?sslmode=require`).
+- **Database**: create a Supabase project, copy its connection string
+  into `DATABASE_URL` (use the Transaction pooler port 6543 with `?pgbouncer=true`).
 - **Hosting**: push to GitHub, import into Vercel, add the same env vars from
   `.env.example` in the Vercel project settings, deploy.
 - Auth callback URLs to register with Google/GitHub:

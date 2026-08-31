@@ -7,27 +7,45 @@ const config: Config = {
     extend: {
       colors: {
         base: {
-          DEFAULT: "#0A0F1C", // deep navy-black canvas
-          panel: "#111827",
-          panel2: "#161F30",
-          border: "#232E45",
+          DEFAULT: "#09090B", // pure obsidian black
+          panel: "#121216",  // dark slate panel
+          panel2: "#18181D", // hover panel
+          border: "#27272E", // refined border
+          card: "#0E0E12",
         },
         ink: {
-          DEFAULT: "#E7ECF7",
-          muted: "#8B95AC",
-          faint: "#5B6480",
+          DEFAULT: "#F4F4F5", // crisp white
+          muted: "#A1A1AA",  // silver zinc
+          faint: "#71717A",  // muted graphite
         },
+        // Modern Monochrome System
+        white: "#FFFFFF",
+        black: "#000000",
+        monochrome: {
+          50: "#FAFAFA",
+          100: "#F4F4F5",
+          200: "#E4E4E7",
+          300: "#D4D4D8",
+          400: "#A1A1AA",
+          500: "#71717A",
+          600: "#52525B",
+          700: "#3F3F46",
+          800: "#27272A",
+          900: "#18181B",
+          950: "#09090B",
+        },
+        // Backward-compatible token mappings with monochrome styling
         amber: {
-          DEFAULT: "#F2A93B", // primary CTA accent — "build" signal
-          soft: "#3A2C14",
+          DEFAULT: "#FFFFFF", // primary CTA is crisp white
+          soft: "#27272A",
         },
         cyan: {
-          DEFAULT: "#38BDF8", // links / tags — "connect" signal
-          soft: "#12293A",
+          DEFAULT: "#E4E4E7", // links / tags are sleek silver
+          soft: "#18181B",
         },
-        good: "#4ADE80",
-        warn: "#F2A93B",
-        bad: "#F87171",
+        good: "#22C55E",
+        warn: "#EAB308",
+        bad: "#EF4444",
       },
       fontFamily: {
         display: ["var(--font-space-grotesk)", "sans-serif"],
@@ -40,7 +58,8 @@ const config: Config = {
         lg: "12px",
       },
       boxShadow: {
-        panel: "0 1px 0 0 rgba(255,255,255,0.03) inset, 0 8px 24px -12px rgba(0,0,0,0.6)",
+        panel: "0 1px 0 0 rgba(255,255,255,0.06) inset, 0 8px 24px -12px rgba(0,0,0,0.8)",
+        glow: "0 0 24px -4px rgba(255,255,255,0.12)",
       },
       backgroundImage: {
         grid: "linear-gradient(to right, #ffffff08 1px, transparent 1px), linear-gradient(to bottom, #ffffff08 1px, transparent 1px)",
