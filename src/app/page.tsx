@@ -118,7 +118,7 @@ export default async function HomePage() {
             </div>
 
             {/* Main Headline */}
-            <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-6xl sm:leading-[1.15]">
+            <h1 className="font-display text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.15]">
               The Developer Registry for People Building{" "}
               <span className="bg-gradient-to-r from-zinc-100 via-zinc-300 to-zinc-500 bg-clip-text text-transparent">
                 with AI

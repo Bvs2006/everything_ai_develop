@@ -179,7 +179,7 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-800/80 bg-black/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 isolate border-b border-zinc-800/80 bg-black/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <div className="flex items-center gap-8">
@@ -216,7 +216,7 @@ export function SiteHeader() {
                   {/* Dropdown Panel */}
                   {isOpen && (
                     <div
-                      className="absolute left-0 top-full mt-1.5 w-80 sm:w-96 rounded-xl border border-zinc-800 bg-zinc-950/98 p-3 shadow-2xl backdrop-blur-lg animate-in fade-in slide-in-from-top-2 duration-150"
+                      className="absolute left-0 top-full z-50 mt-1.5 w-80 rounded-xl border border-zinc-800 bg-zinc-950 p-3 shadow-2xl backdrop-blur-lg animate-in fade-in slide-in-from-top-2 duration-150 sm:w-96"
                       onMouseEnter={() => handleMouseEnter(section.label)}
                     >
                       <div className="space-y-1">
