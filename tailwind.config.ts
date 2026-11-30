@@ -8,15 +8,15 @@ const config: Config = {
       colors: {
         base: {
           DEFAULT: "#09090B", // pure obsidian black
-          panel: "#121216",  // dark slate panel
+          panel: "#121216", // dark slate panel
           panel2: "#18181D", // hover panel
           border: "#27272E", // refined border
           card: "#0E0E12",
         },
         ink: {
           DEFAULT: "#F4F4F5", // crisp white
-          muted: "#A1A1AA",  // silver zinc
-          faint: "#71717A",  // muted graphite
+          muted: "#A1A1AA", // silver zinc
+          faint: "#71717A", // muted graphite
         },
         // Modern Monochrome System
         white: "#FFFFFF",
@@ -36,11 +36,11 @@ const config: Config = {
         },
         // Backward-compatible token mappings with monochrome styling
         amber: {
-          DEFAULT: "#FFFFFF", // primary CTA is crisp white
+          DEFAULT: "#FFFFFF",
           soft: "#27272A",
         },
         cyan: {
-          DEFAULT: "#E4E4E7", // links / tags are sleek silver
+          DEFAULT: "#E4E4E7",
           soft: "#18181B",
         },
         good: "#22C55E",
@@ -58,7 +58,8 @@ const config: Config = {
         lg: "12px",
       },
       boxShadow: {
-        panel: "0 1px 0 0 rgba(255,255,255,0.06) inset, 0 8px 24px -12px rgba(0,0,0,0.8)",
+        panel:
+          "0 1px 0 0 rgba(255,255,255,0.06) inset, 0 8px 24px -12px rgba(0,0,0,0.8)",
         glow: "0 0 24px -4px rgba(255,255,255,0.12)",
       },
       backgroundImage: {

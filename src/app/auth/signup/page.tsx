@@ -10,7 +10,6 @@ export default function SignUpPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
   const [name, setName] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -27,14 +26,8 @@ export default function SignUpPage() {
       return;
     }
 
-    if (password !== confirmPassword) {
-      setError("Passwords do not match");
-      setLoading(false);
-      return;
-    }
-
-    if (password.length < 6) {
-      setError("Password must be at least 6 characters");
+    if (password.length < 8) {
+      setError("Password must be at least 8 characters");
       setLoading(false);
       return;
     }
@@ -59,7 +52,9 @@ export default function SignUpPage() {
         });
 
         if (signInResult?.error) {
-          setError("Account created but sign in failed. Please sign in manually.");
+          setError(
+            "Account created but sign in failed. Please sign in manually.",
+          );
         } else {
           router.push("/");
         }
@@ -77,51 +72,73 @@ export default function SignUpPage() {
       <p className="eyebrow mb-2">Create account</p>
       <h1 className="font-display text-2xl font-semibold">Join us</h1>
       <p className="mt-2 text-sm text-ink-muted">
-        Create an account to bookmark resources, join discussions, and build with the AI community.
+        Create an account to bookmark resources, join discussions, and build
+        with the AI community.
       </p>
 
       <form onSubmit={handleSignUp} className="mt-8 w-full space-y-3">
+        <label className="sr-only" htmlFor="signup-name">
+          Your name
+        </label>
         <input
+          id="signup-name"
           type="text"
+          autoComplete="name"
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
           placeholder="Your name"
-          className="w-full rounded-md border border-zinc-800 bg-zinc-900 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/20 transition-all"
+          className="w-full rounded-md border border-zinc-800 bg-zinc-900 px-3.5 py-2.5 text-sm text-white transition-all placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/20"
         />
+        <label className="sr-only" htmlFor="signup-email">
+          Email address
+        </label>
         <input
+          id="signup-email"
           type="email"
+          autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
           placeholder="you@example.com"
-          className="w-full rounded-md border border-zinc-800 bg-zinc-900 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/20 transition-all"
+          className="w-full rounded-md border border-zinc-800 bg-zinc-900 px-3.5 py-2.5 text-sm text-white transition-all placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/20"
         />
+        <label className="sr-only" htmlFor="signup-password">
+          Password
+        </label>
         <input
+          id="signup-password"
           type="password"
+          autoComplete="new-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
-          placeholder="Password (min 6 characters)"
-          className="w-full rounded-md border border-zinc-800 bg-zinc-900 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/20 transition-all"
+          minLength={8}
+          maxLength={72}
+          placeholder="Password (8–72 characters)"
+          className="w-full rounded-md border border-zinc-800 bg-zinc-900 px-3.5 py-2.5 text-sm text-white transition-all placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/20"
         />
-        <input
-          type="password"
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          required
-          placeholder="Confirm password"
-          className="w-full rounded-md border border-zinc-800 bg-zinc-900 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 focus:border-zinc-500 focus:outline-none focus:ring-1 focus:ring-white/20 transition-all"
-        />
-        {error && <p className="text-sm text-red-400 font-mono">{error}</p>}
-        <Button type="submit" disabled={loading} variant="primary" className="w-full">
+        {error && (
+          <p role="alert" className="text-left text-sm text-red-400">
+            {error}
+          </p>
+        )}
+        <Button
+          type="submit"
+          disabled={loading}
+          variant="primary"
+          className="w-full"
+        >
           {loading ? "Creating account..." : "Sign up"}
         </Button>
       </form>
 
       <p className="mt-5 text-sm text-zinc-400">
         Already have an account?{" "}
-        <a href="/auth/signin" className="text-white font-medium hover:underline">
+        <a
+          href="/auth/signin"
+          className="font-medium text-white hover:underline"
+        >
           Sign in
         </a>
       </p>

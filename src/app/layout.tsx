@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/shared/site-header";
@@ -9,7 +9,11 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   display: "swap",
 });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
@@ -22,17 +26,27 @@ export const metadata: Metadata = {
     template: "%s · Everything AI Develop",
   },
   description:
-    "Discover AI frameworks, SDKs, tools, project templates, and a developer community — all in one registry.",
+    "Find developer-vetted AI frameworks, SDKs, tools, and starter templates. Compare options and build your next AI product with confidence.",
   icons: {
     icon: "/logo.png",
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const viewport: Viewport = {
+  themeColor: "#090d10",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" className="dark">
       <body
-        className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrains.variable} bg-grid bg-grid`}
+        className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrains.variable} bg-grid`}
       >
         <SiteHeader />
         <main className="min-h-screen">{children}</main>

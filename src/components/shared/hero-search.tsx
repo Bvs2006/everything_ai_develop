@@ -28,14 +28,17 @@ export function HeroSearch() {
     <div className="w-full space-y-3">
       <form
         onSubmit={onSubmit}
+        role="search"
         className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-950/90 px-4 py-3.5 font-mono text-sm shadow-2xl transition-all focus-within:border-zinc-500 focus-within:ring-2 focus-within:ring-white/10 backdrop-blur-md"
       >
         <Search className="h-4 w-4 shrink-0 text-zinc-400" />
-        <span className="text-zinc-500 select-none font-bold">$</span>
+        <span className="select-none font-bold text-zinc-500">$</span>
         <input
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="search frameworks, sdks, tools, templates…"
+          type="search"
+          autoComplete="off"
+          placeholder="Search frameworks, SDKs, tools, templates…"
           aria-label="Search the registry"
           className="w-full bg-transparent text-white placeholder:text-zinc-500 focus:outline-none"
         />
