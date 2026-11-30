@@ -19,14 +19,7 @@ export function ValknutIcon({ className = "w-6 h-6" }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      <defs>
-        <filter id="bwGlow" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="0" stdDeviation="2" floodColor="#FFFFFF" floodOpacity="0.3" />
-        </filter>
-      </defs>
-
-      {/* Pure White and Black Valknut Interlocking Geometry */}
-      <g stroke="#FFFFFF" strokeWidth="6.5" strokeLinejoin="miter" strokeMiterlimit="3" filter="url(#bwGlow)">
+      <g stroke="currentColor" strokeWidth="6.5" strokeLinejoin="miter" strokeMiterlimit="3">
         {/* Top Triangle */}
         <polygon points="50,6 88,72 12,72" fill="none" opacity="0.95" />
         {/* Left Triangle */}
@@ -43,7 +36,7 @@ export function PlatformLogo({
   showText = true,
   className = "",
   href,
-  useImage = true,
+  useImage = false,
 }: LogoProps) {
   const sizeMap = {
     sm: { container: "h-7 w-7", imgPx: 28, text: "text-sm" },
@@ -55,7 +48,7 @@ export function PlatformLogo({
   const currentSize = sizeMap[size];
 
   const content = (
-    <div className={`flex items-center gap-2.5 font-display font-semibold tracking-tight ${className}`}>
+    <div className={`flex items-center gap-2.5 whitespace-nowrap font-display font-semibold leading-none tracking-tight ${className}`}>
       <div
         className={`relative flex ${currentSize.container} shrink-0 items-center justify-center overflow-hidden rounded-md border border-white/20 bg-black/90 p-0.5 shadow-sm transition-all duration-200 group-hover:border-white/60 group-hover:shadow-[0_0_12px_rgba(255,255,255,0.2)]`}
       >
@@ -69,7 +62,7 @@ export function PlatformLogo({
             priority
           />
         ) : (
-          <ValknutIcon className="h-full w-full p-0.5" />
+          <ValknutIcon className="h-full w-full p-0.5 text-white" />
         )}
       </div>
       {showText && (
